@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина по HTML & CSS</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Экран приветствия -->
+        <div class="screen welcome-screen" id="welcome-screen">
+            <div class="logo">
+                <span class="logo-html">&lt;/&gt;</span>
+                <span class="logo-css">{}</span>
+            </div>
+            <h1>Викторина по<br><span class="gradient-text">HTML, CSS & JS</span></h1>
+            <p class="subtitle">Проверь свои знания веб-разработки!</p>
+            <div class="stats-preview">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-questions">65</span>
+                    <span class="stat-label">вопросов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="html-count">12</span>
+                    <span class="stat-label">HTML</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="css-count">33</span>
+                    <span class="stat-label">CSS</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="js-count">20</span>
+                    <span class="stat-label">JS</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="start-btn">
+                <span>Начать викторину</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Экран викторины -->
+        <div class="screen quiz-screen hidden" id="quiz-screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="quiz-info">
+                    <span class="question-counter">Вопрос <span id="current-question">1</span> из <span id="total-questions-header">10</span></span>
+                    <span class="score">Очки: <span id="current-score">0</span></span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="category-badge" id="question-category" data-category="HTML">HTML</div>
+                <h2 class="question-text" id="question-text">Загрузка вопроса...</h2>
+            </div>
+
+            <div class="answers-container" id="answers-container">
+                <!-- Ответы будут добавлены через JS -->
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn btn-secondary" id="quit-btn">Выйти</button>
+                <button class="btn btn-primary hidden" id="next-btn">
+                    <span>Далее</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран результатов -->
+        <div class="screen result-screen hidden" id="result-screen">
+            <div class="result-icon" id="result-icon">🏆</div>
+            <h2 class="result-title" id="result-title">Поздравляем!</h2>
+            <p class="result-message" id="result-message">Вы отлично справились!</p>
+            
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="result-stat-value" id="final-score">0</span>
+                    <span class="result-stat-label">очков</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-value" id="correct-answers">0</span>
+                    <span class="result-stat-label">правильных</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-value" id="accuracy">0%</span>
+                    <span class="result-stat-label">точность</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-primary" id="restart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6"/>
+                        <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                    </svg>
+                    <span>Играть снова</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
